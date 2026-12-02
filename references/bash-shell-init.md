@@ -13,7 +13,6 @@ For pure shell scripts, CLI wrappers, or systemd-managed tools with no `uv`/`npm
 │   └── purge.sh         # Disable + remove units (idempotent)
 ├── .env.example         # Required env vars (keys only, no values)
 ├── README.md
-├── CHANGELOG.md
 └── AGENTS.md             ← project context for AI agents (repo root, gitignored by name, NEVER committed)
 ```
 

@@ -1,7 +1,5 @@
 # k-project — Pipeline R&D Archetype
 
-**⚠️ WHEN EDITING THIS FILE, ALSO UPDATE THE FOOTER (CHANGELOG) IF `k-skill-creator` flags one is required for this reference; otherwise fold into `SKILL.md`'s own changelog entry.**
-
 Distilled (form only, zero business content) from a real, mature multi-month R&D/ML pipeline project — both its Windows-side early snapshot and its much more advanced <infra> copy were audited (2026-08-25) to extract this. Use this archetype instead of the default Service/Lib one (`SKILL.md`) when the project is a **multi-stage R&D/ML pipeline**: uv workspace, mutually exclusive `cpu`/`xpu`/`cuda` hardware extras (lab philosophy: never dependency groups, see `assets/pyproject.pipeline.toml`), heavy local non-code assets, several loosely-coupled processing stages.
 
 Templates: `assets/pyproject.pipeline.toml`, `assets/Makefile.pipeline`.
@@ -96,6 +94,3 @@ When `assets/` needs syncing against a network drive, an NVMe mirror, or a Windo
 - **Synthesis README polluted with results** — a project-wide "here's what we found" README filled with actual result tables/metrics instead of staying a pure pointer to per-stage/per-run READMEs. Keep synthesis docs free of content; link down instead of duplicating up.
 - **Two independently-maintained membership lists** — if using a standalone `pyrightconfig.json` instead of `[tool.pyright]` in `pyproject.toml`, its `include`/`extraPaths` must be kept in sync by hand with `[tool.uv.workspace] members` — don't forget a new `libs/` member in both places.
 
-## Changelog
-
-See `SKILL.md` — this reference is part of `k-project`'s documentation set.

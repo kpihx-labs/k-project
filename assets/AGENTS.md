@@ -54,7 +54,6 @@
 | Doc | Commit? | Update when |
 |-----|---------|-------------|
 | `README.md` | Yes | User-facing behavior changes |
-| `CHANGELOG.md` | Yes | Every release-worthy change (newest-first) |
 | `TODO.md` | Yes | Item done (remove) or new item planned (add) |
 | `AGENTS.md` (this file) | **No** — gitignored | Architecture/purpose/workflow drift |
 
@@ -62,7 +61,6 @@
 
 - New feature → update `TODO.md` first, propose before acting
 - Any significant change → update `AGENTS.md` (architecture/purpose drift), `README.md` (user-facing), and any relevant `.md` docs (tutorials, API reference, guides)
-- Breaking change → record the change in `CHANGELOG.md`
 - Destructive / architectural changes → **stop and confirm with KπX first**
 - **Makefile is the standard task runner** — use `make push` (not raw `git push`), `make release`, etc.; check available targets with `make help` before running ad-hoc commands
 - **Shell/systemd projects:** keep `scripts/install.sh` and `scripts/purge.sh` in sync with every new module, unit file, or directory the project introduces. These scripts are the contract for deploy and teardown — never let them drift from reality.

@@ -19,7 +19,6 @@ my-project/
 │   └── .nojekyll         ← MANDATORY
 ├── Makefile              ← from `$HOME/.agents/skills/k-project/assets/Makefile.uv` or `Makefile.npm-bun`
 ├── README.md
-├── CHANGELOG.md
 ├── TODO.md
 └── AGENTS.md             ← NEVER committed, gitignored by name (repo root, not .agents/)
 ```

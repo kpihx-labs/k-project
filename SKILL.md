@@ -78,7 +78,6 @@ Initial structure:
     __init__.py
   pyproject.toml
   README.md
-  CHANGELOG.md
   TODO.md
   LICENSE
   .gitignore
@@ -119,7 +118,6 @@ bun init -y / npm init -y
 ├── Makefile               ← from assets/Makefile.uv or Makefile.npm-bun
 ├── pyproject.toml         ← created by `uv init --package` (NEVER hand-written, NEVER a template copy)
 ├── README.md
-├── CHANGELOG.md
 ├── TODO.md
 ├── LICENSE
 ├── .gitignore
@@ -132,7 +130,6 @@ bun init -y / npm init -y
 | `Makefile` | Seeded from `assets/Makefile.uv` or `assets/Makefile.npm-bun`. **MUST have `SHELL := /bin/zsh`** at top — ensures `.zshenv` → `.kshrc` → `fnm` → Node v24 is available inside make recipes. Without it, `make` uses `/bin/sh` which lacks fnm/Node PATH. |
 | `.gitignore` | `.venv/`, `dist/`, `node_modules/`, `.env` — `AGENTS.md`/`.agents/` don't need a per-project entry, `k-git`'s global excludesFile already ignores them everywhere |
 | `README.md` | Overview, install, usage |
-| `CHANGELOG.md` | Newest-first change entries (no version tags) |
 | `TODO.md` | Active development backlog |
 | `AGENTS.md` (repo root) | Project context for AI agents — from `assets/AGENTS.md` |
 | `LICENSE` | For eligible NEW original, unlicensed, non-fork work, copy `assets/licenses/BUSL-1.1.txt` and fill parameters. Preserve every existing/upstream license, even MIT. Full decision rule: `rules/licensing.md`. |
@@ -209,12 +206,11 @@ Always prefer development linking to ensure the CLI uses the current codebase:
 > **Closure:** Treat this section as the **content** of a release pass; the **process order** and gates (tests, CI, deploy logs, `dist/` wipe, tokens) live in **`k-final`** — load it whenever you finalize or "clean" the project so nothing is forgotten.
 
 1. Check `TODO.md` — remove completed items
-2. Add entry to `CHANGELOG.md` (from TODO.md or general summary)
-3. Update `README.md`
-4. Commit: `feat: <summary>`
-5. Build & publish if the project is to be published (PyPI/npm)
-6. Push: `make push` for all remotes
-7. Run `make release` → see `k-git` Makefile templates for full pipeline
+2. Update `README.md`
+3. Commit: `feat: <summary>`
+4. Build & publish if the project is to be published (PyPI/npm)
+5. Push: `make push` for all remotes
+6. Run `make release` → see `k-git` Makefile templates for full pipeline
 
 ## Documentation Site
 
