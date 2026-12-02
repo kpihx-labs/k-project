@@ -40,15 +40,12 @@ bun-publish: bun-build  ## Publish to npm (requires NPM_TOKEN in env; agent call
 
 # ── Git ───────────────────────────────────────────────────────────────────────
 
-push:  ## Push current branch to all remotes
+push:  ## Push current branch: gitlab first, then github (never origin)
 	@branch="$$(git branch --show-current)"; \
-	for remote in $$(git remote); do \
-		echo "==> pushing $$branch to $$remote"; \
-		git push "$$remote" "$$branch"; \
-	done
+	git push gitlab "$$branch" && git push github "$$branch"
 
-push-tags:  ## Push all tags to all remotes
-	@for remote in $$(git remote); do git push "$$remote" --tags; done
+push-tags:  ## Push all tags: gitlab first, then github
+	@git push gitlab --tags && git push github --tags
 
 status:  ## git status --short
 	@git status --short

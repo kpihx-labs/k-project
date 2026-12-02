@@ -98,4 +98,4 @@ When `assets/` needs syncing against a network drive, an NVMe mirror, or a Windo
 
 ## Changelog
 
-See `SKILL.md` — this reference is versioned as part of `k-project`'s overall changelog (v2.13.0 introduced this file).
+See `SKILL.md` — this reference is part of `k-project`'s documentation set.

@@ -14,9 +14,9 @@ allowed-tools: Bash(*), "*"
 
 # KπX — Project Initialization
 
-> **Related skills:** `k-git` (push, remotes, Makefiles — load for any git operation) · `k-final` (**mandatory** when closing a project workstream — full checklist: tests, hygiene, docs, semver, push, CI, deploy logs, install, publish) · `k-docker` (load if project will be deployed on homelab) · `k-git-pages` (load if project needs a Docsify docs site) · `k-node` (Node/bun runtime versions, npm global tools, fnm management)
+> **Related skills:** `k-git` (push, remotes, Makefiles — load for any git operation) · `k-final` (**mandatory** when closing a project workstream — full checklist: tests, hygiene, docs, push, CI, deploy logs, install, publish) · `k-docker` (load if project will be deployed on homelab) · `k-git-pages` (load if project needs a Docsify docs site) · `k-node` (Node/bun runtime versions, npm global tools, fnm management)
 > **Templates:** inspiration and baseline — adapt freely to project specifics; never follow blindly.
-> **Concrete examples:** `assets/config.py` in this skill is the source of truth. `assets/pyproject.toml` was **deleted 2026-10-01 (pyproject sovereignty, see Project Init below)**: a pyproject is NEVER hand-written and NEVER copied from a template; uv creates it (`uv init --package`) and uv owns its dependencies. External repos that referenced them via local symlinks (techskills/𝛱/TechSkills `templates/`) were **unplugged 2026-08-15** — they now reference the gitlab URL `https://gitlab.com/kpihx/agents/-/blob/main/skills/k-project/assets/<file>` instead. Browse via `ls` or `k-qmd`.
+> **Concrete examples:** `assets/config.py` in this skill is the source of truth. `assets/pyproject.toml` was **deleted 2026-10-01 (pyproject sovereignty, see Project Init below)**: a pyproject is NEVER hand-written and NEVER copied from a template; uv creates it (`uv init --package`) and uv owns its dependencies. External repos that referenced them via local symlinks (techskills/𝛱/TechSkills `templates/`) were **unplugged 2026-08-15** — they now reference the gitlab URL `https://gitlab.com/kpihx-labs/agents/-/blob/main/skills/k-project/assets/<file>` instead. Browse via `ls` or `k-qmd`.
 
 ## Project Archetypes
 
@@ -132,7 +132,7 @@ bun init -y / npm init -y
 | `Makefile` | Seeded from `assets/Makefile.uv` or `assets/Makefile.npm-bun`. **MUST have `SHELL := /bin/zsh`** at top — ensures `.zshenv` → `.kshrc` → `fnm` → Node v24 is available inside make recipes. Without it, `make` uses `/bin/sh` which lacks fnm/Node PATH. |
 | `.gitignore` | `.venv/`, `dist/`, `node_modules/`, `.env` — `AGENTS.md`/`.agents/` don't need a per-project entry, `k-git`'s global excludesFile already ignores them everywhere |
 | `README.md` | Overview, install, usage |
-| `CHANGELOG.md` | Newest-first, semver entries |
+| `CHANGELOG.md` | Newest-first change entries (no version tags) |
 | `TODO.md` | Active development backlog |
 | `AGENTS.md` (repo root) | Project context for AI agents — from `assets/AGENTS.md` |
 | `LICENSE` | For eligible NEW original, unlicensed, non-fork work, copy `assets/licenses/BUSL-1.1.txt` and fill parameters. Preserve every existing/upstream license, even MIT. Full decision rule: `rules/licensing.md`. |
@@ -171,12 +171,12 @@ Check available targets first: `make help`.
 
 | Common target | What it does |
 |---------------|-------------|
-| `make push` | Push to **all remotes** simultaneously (github + gitlab) |
+| `make push` | Push current branch to `gitlab` first, then `github` (sequential, manual agent action) |
 | `make uv-build` / `make bun-build` | Build the package |
 | `make release` | Full release pipeline: `check → push → publish → push-tags` |
 | `make check` | Lint + format-check + type-check + tests (also run by the global pre-commit gate, see `k-git`) |
 
-> Bypassing `make push` in favour of `git push origin` breaks the multi-remote invariant.
+> Bypassing `make push` in favour of a single `git push <remote>` breaks the multi-remote invariant; `make push` is a manual agent action (GitLab first, then GitHub).
 
 ## Makefile Templates
 
@@ -204,24 +204,22 @@ Always prefer development linking to ensure the CLI uses the current codebase:
 
 > **🛡️ Security Note**: For critical or sensitive projects (e.g. secret management, system tools), the development `link` is insufficient for production. In those cases, you MUST load **`k-final`** and follow the **Sovereign Security** workflow to perform a root-owned immutable install (`make install`) with AppArmor jailing.
 
-## Versioning & Release
+## Release
 
 > **Closure:** Treat this section as the **content** of a release pass; the **process order** and gates (tests, CI, deploy logs, `dist/` wipe, tokens) live in **`k-final`** — load it whenever you finalize or "clean" the project so nothing is forgotten.
 
-1. Bump `version` in `pyproject.toml` / `package.json`
-2. Check `TODO.md` — remove completed items
-3. Add entry to `CHANGELOG.md` (from TODO.md or general summary)
-4. Update `README.md`
-5. Commit: `feat: vX.Y.Z — <summary>`
-6. Build & publish if the project is to be published (PyPI/npm)
-7. Push: `make push` for all remotes
-8. Tag: `git tag vX.Y.Z` (suggest when a stable version is reached)
-9. Run `make release` → see `k-git` Makefile templates for full pipeline
+1. Check `TODO.md` — remove completed items
+2. Add entry to `CHANGELOG.md` (from TODO.md or general summary)
+3. Update `README.md`
+4. Commit: `feat: <summary>`
+5. Build & publish if the project is to be published (PyPI/npm)
+6. Push: `make push` for all remotes
+7. Run `make release` → see `k-git` Makefile templates for full pipeline
 
 ## Documentation Site
 
 To set up a Docsify GitHub Pages docs site for a project → **`references/docs-site.md`** (this skill dir).
-Covers: `docs/` subdirectory pattern, Makefile `push-docs` target, GitHub Pages `main/docs` config. Load `k-git-pages` for Docsify templates + link rules.
+Covers: `docs/` subdirectory pattern and GitHub Pages `main/docs` config. Load `k-git-pages` for Docsify templates + link rules. Commit docs changes yourself, then `make push` — no `push-docs` helper target.
 
 ## Project Init — Bash/Shell (no package manager)
 
@@ -232,20 +230,22 @@ For pure shell scripts, CLI wrappers, or systemd-managed tools with no `uv`/`npm
 When a project directory embeds another standalone git repo (submodule), declare it in `.gitmodules`:
 
 ```bash
-# Add a submodule (run from the parent repo root)
-git submodule add git@github.com:KpihX/<repo>.git <path>
+# Add a submodule (run from the parent repo root) — SSH, kpihx-labs namespace
+git submodule add git@github.com:kpihx-labs/<repo>.git <path>
 # e.g.:
-git submodule add git@github.com:KpihX/clean-sh.git clean
+git submodule add git@github.com:kpihx-labs/clean-sh.git clean
 ```
 
 This creates/updates `.gitmodules`:
 ```ini
 [submodule "clean"]
     path = clean
-    url = git@github.com:KpihX/clean-sh.git
+    url = git@github.com:kpihx-labs/clean-sh.git
 ```
 
 **Rules:**
+- Every repo, submodule included: default branch `main`, remotes exactly `github` +
+  `gitlab` → `kpihx-labs/<repo>` (SSH), never `origin`. Canonical creation snippet → `k-git` → *New Project Init Checklist*.
 - Always use **SSH remotes** in `.gitmodules` (never HTTPS)
 - Parent repo tracks submodule at a specific commit — update with `git submodule update --remote <path>` then commit
 - `.gitmodules` is committed and tracked by the parent repo
@@ -273,7 +273,7 @@ This creates/updates `.gitmodules`:
 - **Server deployment** → `k-docker`
 - **Contract template** → `references/contract-template.md`
 - **Bash/Shell project init** → `references/bash-shell-init.md`
-- **Daemon-based CLI patterns** → `references/daemon-pattern.md` (O_EXCL lock, socket-first bind, readiness wait, idle-exit ping exclusion, env-scoped test isolation — verified in whats-proxy v0.2.0)
+- **Daemon-based CLI patterns** → `references/daemon-pattern.md` (O_EXCL lock, socket-first bind, readiness wait, idle-exit ping exclusion, env-scoped test isolation — verified in whats-proxy)
 - **Pipeline R&D archetype** → `references/pipeline-archetype.md` (src/libs split, assets convention, step_NN scripts, tmp/ scratch discipline, anti-patterns)
 - **Heavy asset sync (network drive/NVMe mirror/Windows↔Linux)** → `k-rclone` → `references/mnt-sync.md`
 

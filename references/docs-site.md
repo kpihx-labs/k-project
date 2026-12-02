@@ -30,18 +30,16 @@ Setup: follow `k-git-pages` Setup Steps but copy files into `docs/` instead of r
 
 ---
 
-## Makefile Targets
+## Commit & push docs
 
-Add to the project `Makefile`:
+There is **no `push-docs` target**: a Makefile target must never stage or commit (`rules/audit-commands.md` → "Makefile Standards"). Stage the docs yourself with a real message, then use the standard `make push` (GitLab first, then GitHub):
 
-```makefile
-push-docs:  ## Commit + push docs/ changes
-	@git add docs/ && git commit -m "docs: update site" || true; \
-	branch="$$(git branch --show-current)"; \
-	for remote in $$(git remote); do git push "$$remote" "$$branch"; done
+```bash
+git add docs/ && git commit -m "docs: update site"
+make push
 ```
 
-> `make push` already handles everything; `push-docs` is a focused shortcut when only docs changed.
+> Docs live in the same repo; `make push` covers them like any other change.
 
 ---
 
@@ -50,5 +48,5 @@ push-docs:  ## Commit + push docs/ changes
 - [ ] `docs/` created with `index.html`, `_sidebar.md`, `.nojekyll`
 - [ ] Placeholders filled (see k-git-pages)
 - [ ] GitHub Pages: **Settings → Pages → `main` / `docs`**
-- [ ] `push-docs` target added to Makefile
-- [ ] First push done
+- [ ] Docs changes committed deliberately (no `push-docs` target)
+- [ ] First push done via `make push` (GitLab first, then GitHub)
