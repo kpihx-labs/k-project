@@ -143,6 +143,15 @@ All AI agents auto-load `AGENTS.md` when present at a project root.
 Content: KπX mantras · project purpose · architecture rules · evolution rules.
 → Template: `assets/AGENTS.md`
 
+## 🔴 Agnostic project law (GRAVÉ, KπX 2026-12-04)
+
+**Every project built here — code, git repo, LaTeX, script, doc, prototype — is an independent, agnostic brick that must run and make sense on its own for someone else, with zero trace of KπX in its content.** Never overfit to KπX's paths, stack, accounts, examples or machine.
+
+- **No personal info in content lines** — code, tests, scripts, config defaults, example values, docstrings, CLI help, README prose, LaTeX body/captions: no real name/email/handle, no `/home/<user>`, no personal account label. Generic placeholders only (`alice`, `example.com`, `your-tool`, `/path/to/...`). Runtime/DB/unit names stay generic (never `kpihx-*` / `sovereign-*`).
+- **Meta-only, mandatory there** — KπX's references (`KpihX`, `kpihx-labs`, `kapoivha@gmail.com`) appear **only** in author meta: `pyproject.toml` / `package.json` author fields, `LICENSE` copyright line, and a cover/title page if the format has one.
+- **Acceptance test** — a stranger cloning the repo must find no trace of KπX outside those meta lines. Check `assets/config.py`, `assets/AGENTS.md`, example values and defaults before shipping.
+- Canonical rule: `rules/file-governance.md` → Repository & Submodule Autonomy + Agnosticity. Project/repo naming stays governed by this skill's Naming Conventions and `k-git`.
+
 ## Architecture Philosophy
 
 - **Non-monolithic** — one package per concern; `src/<pkg>/` layout; no god modules
