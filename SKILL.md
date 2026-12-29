@@ -262,6 +262,14 @@ This creates/updates `.gitmodules`:
 
 - **LICENSE file**: inspect provenance first. A missing file is not permission to relicense. Apply the default only during authorized initialization of eligible new original work; otherwise propose and wait.
 
+## Licensing Scope (Code vs Presentations & Reports)
+
+Normative rule: `rules/licensing.md` → Default for New Original Work.
+
+- **BUSL-1.1 default is for original code/software repos ONLY** (libraries, CLIs, services, plugins, tools, games) that are new, unlicensed, non-fork, and KpihX-controlled.
+- **Omit `LICENSE` by default** for presentations, LaTeX/PDF reports, slide decks, and pure documentation/knowledge-base repositories — do NOT add BUSL-1.1, MIT, or AGPL unless explicitly requested.
+- Existing/upstream licenses are never overwritten (see `rules/licensing.md` → Preserve Existing Rights First).
+
 ## Licensing Reflex
 
 - Normative source: `$HOME/.agents/rules/licensing.md` (read before license work).
