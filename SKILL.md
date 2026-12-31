@@ -39,7 +39,7 @@ Load `references/pipeline-archetype.md` when the project is an R&D/ML pipeline (
 |-------|-------|---------|
 | Project / repo / CLI binary | `kebab-case` `-` | `my-tool`, `k-agent` |
 | Module / folder / Python package | `snake_case` `_` | `my_tool`, `k_ai` |
-| PyPI / npm package name | `kebab-case` (same as repo) | `kpihx-ai` |
+| PyPI / npm package name | `kebab-case` (same as repo) | `acme-ai` |
 | Script file — executable (shell) | `kebab-case` `-` | `scripts/install-hooks.sh` |
 | Script file — sourced lib/guard (shell) | `snake_case` `_` | `link_basic_guard.sh` |
 | Python module/package file (imported) | `snake_case` `_` — mandatory (`import foo-bar` = SyntaxError) | `config.py`, `check_skills/` |
@@ -89,7 +89,7 @@ Next steps:
 2. Add `src/<pkg>/config.py` → `assets/config.py` (plain constants/frozen dataclass; no `config.yaml`, no `ConfigManager`)
 3. Add `CONTRACT.md` from `references/contract-template.md` (mandatory; source-of-truth for external behavior)
 4. Add `.env.example` (keys only, no values); `.env` goes in `.gitignore`, also in `src/<pkg>/`
-5. AI/hardware project (torch backends): shape the mutually exclusive `cpu`/`xpu`/`cuda` extras + `conflicts` + `[[tool.uv.index]]` + `[tool.uv.sources]` exactly like `~/Labs/Explore/lab/pyproject.toml`, populated via bare `uv add --extra <name> <pkg>`; doctrine in `k-uv` → Reproducible project environments and hardware.
+5. AI/hardware project (torch backends): shape the mutually exclusive `cpu`/`xpu`/`cuda` extras + `conflicts` + `[[tool.uv.index]]` + `[tool.uv.sources]` exactly like `~/Labs/<lab>/pyproject.toml`, populated via bare `uv add --extra <name> <pkg>`; doctrine in `k-uv` → Reproducible project environments and hardware.
 
 > **🔴 No `config.yaml`, no `ConfigManager` (removed 2026-08-25):** `config.py`/`config.ts` hold plain constants or a frozen `dataclass`/object directly — no YAML loader, no layered-override singleton, no preload cost. Override at runtime only when actually needed (`dataclasses.replace()` in Python, a fresh object literal in TS) — never build a config-loading abstraction "just in case."
 Autonomous packages may each own their own `.env.example`, `.env`, and `config.py` when the boundary is real and intentional.
@@ -148,7 +148,7 @@ Content: KπX mantras · project purpose · architecture rules · evolution rule
 **Every project built here — code, git repo, LaTeX, script, doc, prototype — is an independent, agnostic brick that must run and make sense on its own for someone else, with zero trace of KπX in its content.** Never overfit to KπX's paths, stack, accounts, examples or machine.
 
 - **No personal info in content lines** — code, tests, scripts, config defaults, example values, docstrings, CLI help, README prose, LaTeX body/captions: no real name/email/handle, no `/home/<user>`, no personal account label. Generic placeholders only (`alice`, `example.com`, `your-tool`, `/path/to/...`). Runtime/DB/unit names stay generic (never `kpihx-*` / `sovereign-*`).
-- **Meta-only, mandatory there** — KπX's references (`KpihX`, `kpihx-labs`, `kapoivha@gmail.com`) appear **only** in author meta: `pyproject.toml` / `package.json` author fields, `LICENSE` copyright line, and a cover/title page if the format has one.
+- **Meta-only, mandatory there** — author references (`KpihX`, `kpihx-labs`, `user@example.com`) appear **only** in author meta: `pyproject.toml` / `package.json` author fields, `LICENSE` copyright line, and a cover/title page if the format has one.
 - **Acceptance test** — a stranger cloning the repo must find no trace of KπX outside those meta lines. Check `assets/config.py`, `assets/AGENTS.md`, example values and defaults before shipping.
 - Canonical rule: `rules/file-governance.md` → Repository & Submodule Autonomy + Agnosticity. Project/repo naming stays governed by this skill's Naming Conventions and `k-git`.
 
