@@ -37,7 +37,7 @@ Load `references/pipeline-archetype.md` when the project is an R&D/ML pipeline (
 
 | Scope | Style | Example |
 |-------|-------|---------|
-| Project / repo / CLI binary | `kebab-case` `-` | `my-tool`, `k-agent` |
+| Project / repo / CLI binary | lowercase `kebab-case` `-` (`-report`/`-presentation` for docs/decks; routing & topics → `k-git`) | `my-tool`, `k-agent` |
 | Module / folder / Python package | `snake_case` `_` | `my_tool`, `k_ai` |
 | PyPI / npm package name | `kebab-case` (same as repo) | `acme-ai` |
 | Script file — executable (shell) | `kebab-case` `-` | `scripts/install-hooks.sh` |
